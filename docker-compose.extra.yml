@@ -1,0 +1,25 @@
+services:
+  openclaw-gateway:
+    environment:
+      GOG_KEYRING_PASSWORD: ${GOG_KEYRING_PASSWORD:-}
+      GOG_KEYRING_BACKEND: ${GOG_KEYRING_BACKEND:-}
+      GOG_ACCOUNT: ${GOG_ACCOUNT:-}
+      PLAYWRIGHT_BROWSERS_PATH: ${PLAYWRIGHT_BROWSERS_PATH:-}
+    volumes:
+      - /home/dev/.config:/home/node/.config
+      - /home/dev/.openclaw:/home/node/.openclaw
+      - /home/dev/pw-cli:/home/node/pw-cli
+      - openclaw_home:/home/node
+  openclaw-cli:
+    environment:
+      GOG_KEYRING_PASSWORD: ${GOG_KEYRING_PASSWORD:-}
+      GOG_KEYRING_BACKEND: ${GOG_KEYRING_BACKEND:-}
+      GOG_ACCOUNT: ${GOG_ACCOUNT:-}
+      PLAYWRIGHT_BROWSERS_PATH: ${PLAYWRIGHT_BROWSERS_PATH:-}
+    volumes:
+      - /home/dev/.config:/home/node/.config
+      - /home/dev/.openclaw:/home/node/.openclaw
+      - /home/dev/pw-cli:/home/node/pw-cli
+      - openclaw_home:/home/node
+volumes:
+  openclaw_home:
